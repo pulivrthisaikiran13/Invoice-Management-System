@@ -1,0 +1,126 @@
+{% extends "auth_base.html" %}
+{% block content %}
+{% load static %}
+<style>
+  body {
+    background: url("{% static 'images/login_bg_new.jpg' %}") no-repeat center center fixed;
+    background-size: cover;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .login-card {
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid #ffd700;
+    border-radius: 10px;
+    justify-content: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    width: 400px;
+    padding: 30px;
+    color: #fff;
+    margin-left: 2px;
+  }
+
+  .login-card h3 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-weight: 600;
+    color: #ffd700;
+  }
+
+  .form-control {
+    background-color: #fff;
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+  }
+
+  .form-control::placeholder {
+    color: #120d0d;
+  }
+
+  .btn-primary {
+    background: linear-gradient(90deg, #ffd700, #ffb700);
+    border: none;
+    border-radius: 10px;
+    color: #000;
+    font-weight: 600;
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(90deg, #ffb700, #ffd700);
+  }
+
+  .auth-buttons{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    margin-top:20px;
+  }
+
+  .auth-btn{
+    min-width:160px;
+    border-radius:10px;
+    font-weight:600;
+    text-decoration:none !important;
+  }
+
+  .auth-btn:hover{
+    transform:translateY(-2px);
+    transition:0.3s ease;
+  }
+
+  .btn-success{
+    background:#28a745;
+    border:none;
+  }
+
+  .btn-warning{
+    background:#ff4d00;
+    color:black;
+    border:none;
+  }
+</style>
+
+<div class="login-card">
+  <h3>Welcome to Sunrise PG</h3>
+  <form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label for="username" class="form-label">Username</label>
+      <input type="text" name="username" class="form-control" placeholder="Enter username" required>
+    </div>
+    <div class="mb-3">
+      <label for="password" class="form-label">Password</label>
+      <input type="password" name="password" class="form-control" placeholder="Enter password" required>
+    </div>
+    <button type="submit" class="btn btn-primary w-100">Login</button>
+  </form>
+
+<div class="text-center mt-3 auth-buttons">
+
+  <a href="{% url 'register' %}" class="btn btn-success auth-btn">
+  Create Account
+  </a>
+
+
+
+
+  
+  <a href="{% url 'password_reset' %}" class="btn btn-warning auth-btn">
+  Forgot Password?
+  </a>
+
+</div>
+
+  {% if messages %}
+    <div class="mt-3">
+      {% for message in messages %}
+        <div class="alert alert-danger">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

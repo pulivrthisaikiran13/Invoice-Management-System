@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<script src="{% static 'js/monthly_payments.js' %}"></script>
+
+<div class="content">
+  <h2>Monthly Payments</h2>
+
+  <div class="filters d-flex gap-2 mb-3">
+    <select id="yearSelect" class="form-select form-select-sm" style="width: 120px;">
+      {% for y in years %}
+      <option value="{{ y }}">{{ y }}</option>
+      {% endfor %}
+    </select>
+
+    <select id="monthSelect" class="form-select form-select-sm" style="width: 120px;">
+      {% for m in months %}
+      <option value="{{ m.value }}">{{ m.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <table class="tables">
+    <thead>
+      <tr>
+        <th>Tenant Name</th>
+        <th>Room No</th>
+        <th>Mobile No</th>
+        <th>Amount</th>
+        <th>Invoice No</th>
+        <th>Status</th>
+      </tr>
+      <button id="downloadPdf" class="btn btn-sm btn-danger mb-3">
+        <i class="fa fa-file-pdf"></i> Download PDF Report
+      </button>
+    </thead>
+    <tbody id="paymentsBody">
+
+    </tbody>
+  </table>
+</div>
+<script src="{% static 'js/monthly_payments.js' %}"></script>
+{% endblock %}

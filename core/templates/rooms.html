@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<div class="content room-box">
+  <h2>Rooms</h2>
+  <a href="{% url 'room_add' %}" class="btn btn-primary btn-sm ms-auto mb-2">Add Room</a>
+
+  <!-- Search & Filter Form -->
+  <form id="searchForm" class="d-flex justify-content-end align-items-center mb-3 flex-wrap">
+    
+    <div class="d-flex align-items-center gap-2">
+      <input type="text" id="roomSearch" placeholder="Search rooms..." 
+             class="form-control form-select-sm w-auto" style="width: 200px;">
+
+      <select id="statusFilter" class="form-select form-select-sm w-auto" style="width: 150px;">
+        <option value="">All Status</option>
+        <option value="Available">Available</option>
+        <option value="Full">Full</option>
+      </select>
+
+      <select id="bedsFilter" class="form-select form-select-sm w-auto" style="width: 120px;">
+        <option value="">All Beds</option>
+        <option value="1">1 Bed</option>
+        <option value="2">2 Beds</option>
+        <option value="3">3 Beds</option>
+        <option value="4">4 Beds</option>
+      </select>
+    </div>
+  </form>
+
+  <!-- Room Table -->
+  <table class="tables">
+    <thead>
+      <tr>
+        <th>Room Number</th>
+        <th>No of Beds</th>
+        <th>Beds Occupied</th>
+        <th>Remaining Beds</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="roomsBody">
+
+    </tbody>
+  </table>
+</div>
+<script src="{% static 'js/rooms.js' %}"></script>
+{% endblock %}

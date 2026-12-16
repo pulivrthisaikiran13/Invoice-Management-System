@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block content %}
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<div class="content">
+  <h2>Add Payment</h2>
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-group">
+      <label>Tenant</label>
+      <select id="tenantSelect" name="tenant" class="form-control" required>
+        {% for tenant in tenants %}
+          <option value="{{ tenant.id }}">{{ tenant.full_name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Rent</label>
+      <input type="number" step="0.01" id="rent" name="rent" class="form-control" required>
+    </div>
+
+    <div class="form-group">
+      <label>Previous Due</label>
+      <input type="number" step="0.01" id="previousDue" name="previous_due" class="form-control" required>
+    </div>
+
+    <div class="form-group">
+      <label>Extra Charges</label>
+      <input type="number" step="0.01" id="extraCharges" name="extra_charges" class="form-control" required>
+    </div>
+
+    <div class="form-group">
+      <label>Discount</label>
+      <input type="number" step="0.01" id="discount" name="discount" class="form-control" required>
+    </div>
+
+    <div class="form-group">
+      <label>Total Amount</label>
+      <input type="number" step="0.01" id="totalAmount" name="total_amount" class="form-control" required>
+    </div>
+
+    <div class="form-group">
+      <label>Payment Date</label>
+      <input type="date" name="payment_date" class="form-control" required>
+    </div>
+
+    <div class="form-group">
+      <label>Payment Method</label>
+      <select name="payment_method" class="form-control" required>
+        <option value="Cash">Cash</option>
+        <option value="Online">Online</option>
+        <option value="Card">UPI</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Received</label>
+      <select name="is_received" class="form-control" required>
+        <option value="True">Yes</option>
+        <option value="False">No</option>
+      </select>
+    </div>
+
+    <button type="submit" class="btn btn-success">Save Payment</button>
+  </form>
+</div>
+{% endblock %}

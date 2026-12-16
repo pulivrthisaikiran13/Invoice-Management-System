@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+{% load static %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<script src="{% static 'js/scripts.js' %}"></script>
+<div class="content" class="invoice-box">
+  <h2>Invoices</h2>
+  <a href="{% url 'invoice_add' %}" class="btn btn-primary mb-2">Add Invoice</a>
+
+  <form id="searchForm" class="d-flex align-items-center justify-content-end mb-3 flex-wrap">
+    <div class="d-flex align-items-center gap-2 mb-3">
+
+      <input type="text" id="invoiceSearch" placeholder="Search..." class="form-control form-control-sm" style="width: 200px;">
+
+      <input type="date" id="invoiceDateFilter" class="form-control form-control-sm" style="width: 150px;">
+
+      <select id="invoiceFilter" class="form-select form-select-sm" style="width: 150px;">
+        <option value="tenant">Tenant Name</option>
+        <option value="invoice">Invoice No</option>
+      </select>
+    </div>
+  </form>
+
+  <table class="tables" style="text-align: center;">
+    <thead>
+      <tr>
+        <th>Invoice No</th>
+        <th>Tenant Name</th>
+        <th>Room No</th>
+        <th>Amount Paid</th>
+        <th>PG Name</th>
+        <th>Payment Date</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="invoicesBody">
+
+    </tbody>
+  </table>
+</div>
+<script src="{% static 'js/invoices.js' %}"></script>
+{% endblock %}

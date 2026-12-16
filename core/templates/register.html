@@ -1,0 +1,133 @@
+{% extends "auth_base.html" %}
+
+{% block content %}
+{%load static%}
+
+<style>
+  body {
+    background: url("{% static 'images/login_bg_new.jpg' %}") no-repeat center center fixed;
+    background-size: cover;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .login-box {
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid #ffd700;
+    border-radius: 15px;
+    justify-content: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    width: 400px;
+    padding: 30px;
+    color: #fff;
+    margin-left: 2px;
+  }
+
+  .login-box h3 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-weight: 600;
+    color: #ffd700;
+  }
+
+  .form-control {
+    background-color: #fff;
+    border: none;
+    color: #fff;
+  }
+
+  .form-control::placeholder {
+    color: #100c0c;
+  }
+
+  .btn-primary {
+    background: linear-gradient(90deg, #ffd700, #ffb700);
+    border: none;
+    border-radius: 10px;
+    color: #000;
+    font-weight: 600;
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(90deg, #ffb700, #ffd700);
+  }
+
+  .auth-buttons{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    margin-top:20px;
+  }
+
+  .auth-btn {
+    min-width:160px;
+    border-radius:10px;
+    font-weight:600;
+    text-decoration:none !important;
+  }
+
+  .auth-btn:hover{
+    transform:translateY(-2px);
+    transition:0.3s ease;
+  }
+</style>
+
+
+<div class="login-box">
+
+<h3>Create Account</h3>
+
+<form method="POST">
+{% csrf_token %}
+
+<input type="text"
+       name="username"
+       class="form-control"
+       placeholder="Username"
+       required>
+
+<br>
+
+<input type="email"
+       name="email"
+       class="form-control"
+       placeholder="Email"
+       required>
+
+<br>
+
+<input type="password"
+       name="password1"
+       class="form-control"
+       placeholder="Password"
+       required>
+
+<br>
+
+<input type="password"
+       name="password2"
+       class="form-control"
+       placeholder="Confirm Password"
+       required>
+
+<br>
+
+<div class="auth-buttons">
+
+  <button type="submit"
+          class="btn btn-success">
+          Create Account
+  </button>
+
+  <a href="{% url 'user_login' %}" class="btn btn-primary auth-btn"> <--Back to Login</a>
+</div>
+
+
+
+</form>
+
+</div>
+
+{% endblock %}

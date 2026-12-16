@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<div class="content">
+  <h2>Add Room</h2>
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-group"><label>Room Number</label><input type="text" name="room_number" class="form-control" required></div>
+    <div class="form-group"><label>Number of Beds</label><input type="number" name="number_of_beds" class="form-control" required></div>
+    <div class="form-group"><label>Occupied Beds</label><input type="number" name="occupied_beds" class="form-control" required></div>
+    <div class="form-group"><label>Reamining Beds</label><input type="number" name="remaining_beds" class="form-control" value="{{ room.remaining_beds}}" required></div>
+    <div class="form-group">
+      <label>Status</label>
+      <select name="status" class="form-control" required>
+        <option value="Available">Available</option>
+        <option value="Full">Full</option>
+      </select>
+    </div>
+    <button type="submit" class="btn btn-success">Save Room</button>
+  </form>
+</div>
+{% endblock %}

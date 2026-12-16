@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block content %}
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<div class="content">
+    <h2>Update Payment</h2>
+    <form method="post">
+        {% csrf_token %}
+
+        <!-- Tenant dropdown -->
+        <div class="mb-3">
+            <label for="tenant" class="form-label">Tenant</label>
+            <select name="tenant" id="tenant" class="form-select">
+                {% for tenant in tenants %}
+                    <option value="{{ tenant.id }}" {% if tenant.id == payment.tenant_id %}selected{% endif %}>
+                        {{ tenant.full_name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Payment amount -->
+        <div class="mb-3">
+            <label for="amount" class="form-label">Amount</label>
+            <input type="text" name="amount" id="amount" class="form-control" value="{{ payment.total_amount }}">
+        </div>
+
+        <div class="form-group">
+            <label>Status</label>
+
+            <select name="is_received" class="form-control">
+
+                <option value="True"
+                {% if payment.status == "Paid" %}
+                selected
+                {% endif %}
+                >
+                    Paid
+                </option>
+
+                <option value="False"
+                {% if payment.status == "Not Paid" %}
+                selected
+                {% endif %}
+                >
+                    Not Paid
+                </option>
+
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Payment Method</label>
+
+            <select name="payment_method" class="form-select">
+
+                <option value="Cash"
+                {% if payment.payment_method == "Cash" %}
+                selected
+                {% endif %}
+                >
+                    Cash
+                </option>
+
+                <option value="Online"
+                {% if payment.payment_method == "Online" %}
+                selected
+                {% endif %}
+                >
+                    Online
+                </option>
+
+                <option value="UPI"
+                {% if payment.payment_method == "UPI" %}
+                selected
+                {% endif %}
+                >
+                    UPI
+                </option>
+
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save</button>
+    </form>
+</div>
+{% endblock %}

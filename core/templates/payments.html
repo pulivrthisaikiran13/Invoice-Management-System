@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<div class="content" class="payment-box">
+    <h2>Payments</h2>
+    <a href="{% url 'payment_add' %}" class="btn btn-primary mb-2">Add Payment</a>
+
+    <form id="searchForm" class="d-flex align-items-center justify-content-end mb-3 flex-wrap">
+      <div class="d-flex align-items-center gap-2">
+        <input id="paymentSearch" type="text" placeholder="Search by Tenant..." 
+               class="form-control form-control-sm" style="width: 180px;">
+
+        <input id="dateFilter" type="date" class="form-control form-control-sm" style="width: 150px;">
+
+        <select id="statusFilter" class="form-select form-select-sm" style="width: 130px;">
+          <option value="">All Status</option>
+          <option value="Paid">Paid</option>
+          <option value="Not Paid">Not Paid</option>
+        </select>
+      </div>
+    </form>
+
+    <table class="tables">
+      <thead>
+        <tr>
+          <th>Tenant Name</th><th>Room No</th><th>Rent</th><th>Total Amount</th><th>Payment Date</th><th>Payment Method</th><th>Status</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="paymentsBody">
+
+      </tbody>
+    </table>
+</div>
+<script src="{% static 'js/payments.js' %}"></script>
+{% endblock %}

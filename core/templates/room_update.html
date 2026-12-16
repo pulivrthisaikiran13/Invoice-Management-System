@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<div class="content">
+  <h2>Update Room</h2>
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-group"><label>Room Number</label><input type="text" name="room_number" class="form-control" value="{{ room.room_number }}" required></div>
+    <div class="form-group"><label>Number of Beds</label><input type="number" name="number_of_beds" class="form-control" value="{{ room.number_of_beds }}" required></div>
+    <div class="form-group"><label>Occupied Beds</label><input type="number" name="occupied_beds" class="form-control" value="{{ room.occupied_beds }}" required></div>
+    <div class="form-group"><label>Reamining Beds</label><input type="number" class="form-control" value="{{ room.remaining_beds}}" readonly></div>
+    <div class="form-group">
+      <label>Status</label>
+      <select name="status" class="form-control" required>
+        <option value="Available" {% if room.status == "Available" %}selected{% endif %}>Available</option>
+        <option value="Full" {% if room.status == "Full" %}selected{% endif %}>Full</option>
+      </select>
+    </div>
+    <button type="submit" class="btn btn-success">Update Room</button>
+  </form>
+</div>
+{% endblock %}

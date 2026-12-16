@@ -1,0 +1,245 @@
+/* General page layout */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 0;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #343a40;
+    padding: 10px;
+}
+.navbar-nav.flex-row .nav-item {
+    color: #fff;
+    text-decoration: none;
+    margin-right: 20px;
+}
+.navbar a:hover {
+    text-decoration: underline;
+}
+.navbar-nav.flex-row .nav-item:last-child {
+  margin-right: 0;
+}
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-left: 20px;
+}
+table th, table td {
+    border: 1px solid #dee2e6;
+    padding: 10px;
+    text-align: center;
+}
+table thead th {
+    background-color: #343a40;
+    color: #ffff;
+    text-align: center;
+}
+.table tbody td {
+    vertical-align: middle;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 6px 12px;
+    margin: 5px;
+    border-radius: 4px;
+    text-decoration: none;
+    color: #fff;
+}
+.btn-primary { background-color: #007bff; }
+.btn-danger { background-color: #dc3545; }
+.btn-success { background-color: #28a745; }
+.btn:hover { opacity: 0.9; }
+.table .btn {
+    margin-right: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.table .btn i {
+    font-size: 0.9rem;
+}
+
+/* Forms */
+form {
+    margin: 20px;
+}
+form input, form select {
+    padding: 8px;
+    margin: 5px 0;
+    width: 100%;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.search-filter-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-filter-form input,
+.search-filter-form select {
+  font-size: 0.9rem;
+  padding: 4px 8px;
+}
+
+.search-filter-form .btn {
+  padding: 4px 10px;
+  font-size: 0.9rem;
+}
+
+/* Sidebar base text style */
+.sidebar ul li {
+  font-size: 16px;          /* uniform size for all options */
+  font-weight: 500;
+  color: #fff;
+  transition: all 0.2s ease;
+}
+
+/* Active or hovered item */
+.sidebar ul li.active,
+.sidebar ul li:hover {
+  font-size: 16px;          /* keep same size on hover/active */
+  font-weight: 600;         /* slightly bolder for emphasis */
+  color: #ffd700;           /* optional highlight color */
+}
+
+.card-body {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.card-body:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.dashboard-link {
+    text-decoration: none;
+    color: inherit !important;
+    display: block;
+}
+
+.dashboard-link:hover{
+    text-decoration:none !important;
+}
+
+.dashboard-link .card-title,
+.dashboard-link .display-6{
+    color:white !important;
+    text-decoration:none !important;
+}
+
+.dashboard-link .card{
+    border-radius:15px;
+    transition:0.3s ease;
+}
+
+.dashboard-link:hover .card{
+    transform:translateY(-5px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.25);
+}
+
+.card-body {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.card-body:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+body {
+    background: red !important;
+}
+
+.dashboard-link,
+.dashboard-link *,
+.dashboard-link:hover,
+.dashboard-link:hover *,
+.dashboard-link:visited,
+.dashboard-link:visited * {
+    text-decoration: none !important;
+    color: white !important;
+}
+
+/* Mobile View */
+@media screen and (max-width: 768px) {
+
+    /* Sidebar becomes hidden */
+    .sidebar {
+        width: 70px;
+    }
+
+    .sidebar h4 {
+        display: none;
+    }
+
+    .sidebar a {
+        font-size: 0;
+        justify-content: center;
+        padding: 15px 0;
+    }
+
+    .sidebar a i {
+        font-size: 20px;
+        margin-right: 0;
+    }
+
+    /* Top bar adjustment */
+    .topbar {
+        left: 70px;
+        width: calc(100% - 70px);
+        padding: 10px;
+    }
+
+    .pg-name {
+        font-size: 14px;
+    }
+
+    #datetime {
+        font-size: 12px;
+    }
+
+    /* Dashboard content */
+    .content {
+        margin-left: 80px;
+        padding: 15px;
+    }
+
+    /* Cards become 2 per row */
+    .col-md-3 {
+        width: 50%;
+        margin-bottom: 15px;
+    }
+
+    .card-body {
+        padding: 15px;
+    }
+
+    .card-title {
+        font-size: 16px;
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .display-6 {
+        font-size: 24px;
+        text-decoration: none;
+        color: inherit;
+    }
+
+    /* Download button */
+    .btn-primary {
+        font-size: 14px;
+        padding: 8px 12px;
+    }
+}
